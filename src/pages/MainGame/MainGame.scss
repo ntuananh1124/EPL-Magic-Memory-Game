@@ -5,6 +5,7 @@
         opacity: 0;
         scale: 0;
     }
+
     to {
         opacity: 1;
         scale: 1;
@@ -38,22 +39,30 @@
 
     button {
         border: none;
-        border-radius: 5px;
+        border-radius: 9px;
         background-color: $green-color;
         outline: none;
         color: $purple-color;
-        font-weight: 500;
+        font-weight: 700;
         cursor: pointer;
         width: fit-content;
-        padding: 7px 10px;
+        padding: 10px 15px;
         font-size: 16px;
+        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+        transition: .3s ease-in-out;
+
+        &:hover {
+            background-color: $green-hover;
+            color: $purple-color;
+        }
     }
 }
 
 .actions {
     display: flex;
     justify-content: space-between;
-    column-gap: 200px;
+    flex-direction: column;
+    row-gap: 10px;
     align-items: center;
     margin-bottom: 20px;
     margin-top: 30px;
@@ -61,19 +70,19 @@
 
 .note {
     color: white;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: auto auto auto auto auto auto auto auto;
     text-align: center;
-    grid-gap: 8px;
-    margin-top: 15px;
+    grid-gap: 12px;
+    margin-top: 3%;
 }
 
 .card-item {
-    width: 80px;
+    width: 100px;
     position: relative;
     user-select: none;
     animation: backwards 0.3s appear;
@@ -87,7 +96,7 @@
             transform: rotateY(90deg);
             transition: 0.3s ease;
         }
-        
+
         .front {
             transform: rotateY(0deg);
         }
@@ -119,9 +128,18 @@
     font-weight: 700;
     background-color: aliceblue;
     color: $purple-color;
-    padding: 7px 14px;
+    padding: 12px 20px;
     border-radius: 10px;
     column-gap: 50px;
+    margin-top: 30px;
+
+    .time {
+        font-size: 18px;
+    }
+
+    .score {
+        font-size: 18px;
+    }
 }
 
 .footer {
@@ -135,6 +153,7 @@
 
     .epl-img {
         width: 90px;
+
         img {
             object-fit: cover;
             object-position: center;
@@ -144,6 +163,21 @@
 }
 
 // Responsive:
+@media screen and (max-width: 1024px) {
+    .time-score {
+        column-gap: 20px;
+
+        & .time,
+        & .score {
+            font-size: 16px;
+        }
+    }
+
+    .card-item {
+        width: 85px;
+    }
+}
+
 @media screen and (max-width: 740px) {
     .actions {
         flex-direction: column;
