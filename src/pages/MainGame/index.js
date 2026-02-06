@@ -3,14 +3,16 @@ import "./MainGame.scss";
 import { useEffect, useState, useRef } from "react";
 import SingleCard from "../../components/SingleCard";
 import Footer from "../../components/Footer";
+import Swal from "sweetalert2";
+import "animate.css";
 
 export default function MainGame() {
     const [cards, setCards] = useState([]);
     const [choiceOne, setChoiceOne] = useState(null);
     const [choiceTwo, setChoiceTwo] = useState(null);
     let [time, setTime] = useState();
-    let timeArray = String(time).split("").map((num) => Number(num))
-    const timeRef = useRef()
+    let timeArray = String(time).split("").map((num) => Number(num));
+    const timeRef = useRef();
     // eslint-disable-next-line
     let [turn, setTurn] = useState(0);
     let [score, setScore] = useState(0);
@@ -19,7 +21,7 @@ export default function MainGame() {
     // Shuffle Card:
     const handleShuffle = () => {
         setTime(90);
-        setDisable(false)
+        setDisable(false);
         const shuffledCards = [...cardsImage, ...cardsImage]
             .map(card => {
                 return {
@@ -27,63 +29,95 @@ export default function MainGame() {
                     id: Math.random()
                 }
             })
-            .sort(() => Math.random() - 0.5)
+            .sort(() => Math.random() - 0.5);
             setCards(shuffledCards);
             setTurn(0);
             setScore(0);
-    }
+    };
 
     useEffect(() => {
         if (choiceOne && choiceTwo) {
             setDisable(true);
             if (choiceOne.src === choiceTwo.src) {
-                setScore(score => score+=1)
+                setScore(score => score+=1);
                 setCards(prevCards => {
                     let newCards = prevCards.map(card => {
                         if (card.src === choiceOne.src) {
-                            return {...card, matched: true}
+                            return {...card, matched: true};
                         }
-                        else return card
+                        else return card;
                     })
-                    return newCards
+                    return newCards;
                 })
                 updateTurn();
             } else {
                 setTimeout(() => {
-                    updateTurn()
+                    updateTurn();
                 }, 600)
             }
         }
-    }, [choiceOne, choiceTwo])
+    }, [choiceOne, choiceTwo]);
 
     // Countdown Timer:
     useEffect(() => {
         timeRef.current = setInterval(() => {
             setTime(prevTime => prevTime - 1)
-        }, 1000)
+        }, 1000);
         if (time <= 0) {
-            alert("TIME OUT!")
-            setDisable(true)
-            clearInterval(timeRef.current)
+            Swal.fire({
+                    title: "TIME OUT!",
+                    showClass: {
+                        popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                    `
+                },
+                hideClass: {
+                    popup: `
+                    animate__animated
+                    animate__fadeOutDown
+                    animate__faster
+                    `
+                }
+            });
+            setDisable(true);
+            clearInterval(timeRef.current);
         }
         if (cards.length > 0 && score === cards.length / 2) {
-            alert("YOU WIN!")
+            Swal.fire({
+                    title: "YOU WIN!",
+                    showClass: {
+                        popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                    `
+                },
+                hideClass: {
+                    popup: `
+                    animate__animated
+                    animate__fadeOutDown
+                    animate__faster
+                    `
+                }
+            });
             setDisable(true);
-            clearInterval(timeRef.current)
+            clearInterval(timeRef.current);
         }
         return () => clearInterval(timeRef.current);
-    }, [time])
+    }, [time]);
 
     const handleClickCard = (cardItem) => {
         choiceOne ? setChoiceTwo(cardItem) : setChoiceOne(cardItem);
-    }
+    };
 
     const updateTurn = () => {
         setTurn(turn => turn + 1);
-        setChoiceOne(null)
-        setChoiceTwo(null)
+        setChoiceOne(null);
+        setChoiceTwo(null);
         setDisable(false);
-    }
+    };
 
     return (
         <>

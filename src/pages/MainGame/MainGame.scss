@@ -5,6 +5,7 @@
         opacity: 0;
         scale: 0;
     }
+
     to {
         opacity: 1;
         scale: 1;
@@ -38,23 +39,29 @@
 
     button {
         border: none;
-        border-radius: 5px;
+        border-radius: 8px;
         background-color: $green-color;
         outline: none;
         color: $purple-color;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
         width: fit-content;
-        padding: 7px 10px;
-        font-size: 16px;
+        padding: 7px 13px;
+        font-size: 15px;
+        transition: 0.3s ease;
+
+        &:hover {
+            background-color: $green-hover-color;
+        }
     }
 }
 
 .actions {
     display: flex;
     justify-content: space-between;
-    column-gap: 200px;
+    row-gap: 20px;
     align-items: center;
+    flex-direction: column;
     margin-bottom: 20px;
     margin-top: 30px;
 }
@@ -87,7 +94,7 @@
             transform: rotateY(90deg);
             transition: 0.3s ease;
         }
-        
+
         .front {
             transform: rotateY(0deg);
         }
@@ -135,6 +142,7 @@
 
     .epl-img {
         width: 90px;
+
         img {
             object-fit: cover;
             object-position: center;
